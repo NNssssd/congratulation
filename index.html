@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>С днём рождения, Алина 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* Prevent flash of birthday screen on page load */
+    #screen-birthday { display: none !important; }
+    #screen-birthday.active { display: block !important; }
+  </style>
+</head>
+<body>
+  <div class="bg-stage" aria-hidden="true">
+    <div class="bg-dots"></div>
+    <div class="petal tl" style="--r: -25deg"></div>
+    <div class="petal tr" style="--r: 35deg"></div>
+    <div class="petal bl" style="--r: 15deg"></div>
+    <div class="petal br" style="--r: -40deg"></div>
+    <img class="bg-flower bg-flower--1" src="фотки/цветок%204.png" alt="" decoding="async" />
+    <img class="bg-flower bg-flower--2" src="фотки/цветок%204.png" alt="" decoding="async" />
+    <img class="bg-flower bg-flower--3" src="фотки/цветок%204.png" alt="" decoding="async" />
+    <div class="sparkle-layer" id="sparkle-layer"></div>
+  </div>
+
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <main class="app">
+    <!-- До 10 июня -->
+    <section id="screen-countdown" class="glass-card" aria-live="polite">
+      <h1>Алина</h1>
+      <p class="sub">До 10 июня осталось...</p>
+      <div class="count-grid" role="timer">
+        <div class="count-cell"><div class="num" id="cd-days">0</div><div class="lbl">дней</div></div>
+        <div class="count-cell"><div class="num" id="cd-hours">0</div><div class="lbl">часов</div></div>
+        <div class="count-cell"><div class="num" id="cd-mins">0</div><div class="lbl">минут</div></div>
+        <div class="count-cell"><div class="num" id="cd-secs">0</div><div class="lbl">секунд</div></div>
+      </div>
+      <p class="sub" style="margin-top: 20px; font-size: 0.85rem;">10 июня — твой особенный день 💖</p>
+    </section>
+
+    <!-- 6 апреля -->
+    <section id="screen-birthday" class="glass-card">
+      <div id="birthday-inner">
+        <h1>С ДНЁМ РОЖДЕНИЯ!</h1>
+        <p class="sub">Алиночка, тебе 17 <img class="sub-flower" src="фотки/цветок%204.png" alt="" width="22" height="22" decoding="async" /></p>
+
+        <div class="photo-frame">
+          <img id="hero-photo" src="фотки/658440408041989734.jpg" alt="Алина" />
+        </div>
+
+        <div class="glass-player" id="glass-player" data-track-title="">
+          <div class="glass-player__deco" aria-hidden="true">
+            <span class="glass-player__heart">♥</span>
+            <span class="glass-player__heart">♥</span>
+          </div>
+          <div class="glass-player__vinyl-wrapper">
+            <img class="glass-player__vinyl" src="фотки/пластинка.png" alt="Виниловая пластинка" />
+          </div>
+          <p class="glass-player__title" id="player-track-title"></p>
+          <div class="glass-player__controls">
+            <button type="button" class="glass-player__play" id="player-play" aria-label="Воспроизвести" aria-pressed="false">
+              <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7L8 5z" />
+              </svg>
+              <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+              </svg>
+            </button>
+          </div>
+          <div class="glass-player__bar-wrap">
+            <div class="glass-player__bar" id="player-bar" role="slider" tabindex="0" aria-label="Прогресс трека" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <div class="glass-player__bar-fill" id="player-bar-fill"></div>
+            </div>
+          </div>
+          <div class="glass-player__time">
+            <span id="player-time-curr">0:00</span>
+            <span class="glass-player__time-sep" aria-hidden="true">/</span>
+            <span id="player-time-dur">0:00</span>
+          </div>
+        </div>
+
+        <div class="chat-wrap">
+          <div class="typing-row" id="typing-row">
+            <div class="typing-bubble">
+              печатает
+              <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+            </div>
+          </div>
+          <div class="msg-bubble" id="msg-bubble">
+            <p class="typed" id="typed-text"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="lock-overlay" role="dialog" aria-label="Разблокировка">
+    <div class="lock-overlay__scene" aria-hidden="true">
+      <img class="lock-overlay__mega-flower" src="фотки/цветок%203.png" alt="" decoding="async" />
+      <img class="lock-overlay__fl lock-overlay__fl--1" src="фотки/цветок%204.png" alt="" decoding="async" />
+      <img class="lock-overlay__fl lock-overlay__fl--2" src="фотки/цветок%204.png" alt="" decoding="async" />
+      <img class="lock-overlay__fl lock-overlay__fl--3" src="фотки/цветок%204.png" alt="" decoding="async" />
+      <img class="lock-overlay__fl lock-overlay__fl--4" src="фотки/цветок%204.png" alt="" decoding="async" />
+    </div>
+    <div class="lock-glass">
+      <p class="lock-hint">Проведи, чтобы открыть 💖</p>
+      <p class="lock-subhint">Словно прикосновение — чуть ближе, и откроется тёплый сюрприз</p>
+      <div class="swipe-track" id="swipe-track">
+        <div class="swipe-fill" id="swipe-fill"></div>
+        <span class="swipe-label" id="swipe-label">→</span>
+        <div class="swipe-knob" id="swipe-knob" tabindex="0" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Потяни купидона, чтобы открыть">
+          <img class="swipe-knob-img" src="фотки/купидон%202.png?v=2" alt="" width="34" height="34" decoding="async" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Положи рядом с index.html файл music.mp3 (или поменяй путь ниже) -->
+  <audio id="bg-audio" loop preload="metadata">
+    <source src="c:\Users\Noddddr\Downloads\Непроизошло.m4a" type="audio/mp4" />
+  </audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
